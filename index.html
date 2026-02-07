@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeMatch - Recommandation d'Anime</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>AnimeMatch</h1>
+            <p class="subtitle">Trouvez votre prochain anime favori</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Search Section -->
+        <section class="search-section">
+            <h2>Quels animes avez-vous aim&eacute;s ?</h2>
+            <p class="search-hint">Recherchez et s&eacute;lectionnez vos animes pr&eacute;f&eacute;r&eacute;s pour obtenir des recommandations personnalis&eacute;es.</p>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Rechercher un anime..." autocomplete="off">
+                <div id="search-results" class="search-results hidden"></div>
+            </div>
+        </section>
+
+        <!-- Selected Animes -->
+        <section id="selected-section" class="selected-section hidden">
+            <h2>Vos animes s&eacute;lectionn&eacute;s <span id="selected-count" class="badge">0</span></h2>
+            <div id="selected-animes" class="selected-grid"></div>
+            <button id="recommend-btn" class="recommend-btn" disabled>
+                Obtenir des recommandations
+            </button>
+        </section>
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Analyse de vos go&ucirc;ts en cours...</p>
+        </div>
+
+        <!-- Recommendations -->
+        <section id="recommendations-section" class="recommendations-section hidden">
+            <h2>Recommandations pour vous</h2>
+            <p class="reco-hint">Bas&eacute;es sur vos <span id="reco-based-on">0</span> animes s&eacute;lectionn&eacute;s</p>
+            <div id="recommendations-grid" class="recommendations-grid"></div>
+        </section>
+
+        <!-- Anime Detail Modal -->
+        <div id="anime-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modal-close">&times;</button>
+                <div class="modal-body">
+                    <div class="modal-image">
+                        <img id="modal-img" src="" alt="">
+                    </div>
+                    <div class="modal-info">
+                        <h2 id="modal-title"></h2>
+                        <div class="modal-meta">
+                            <span class="modal-score" id="modal-score"></span>
+                            <span class="modal-type" id="modal-type"></span>
+                            <span class="modal-episodes" id="modal-episodes"></span>
+                            <span class="modal-status" id="modal-status"></span>
+                        </div>
+                        <div class="modal-genres" id="modal-genres"></div>
+                        <div class="modal-compatibility hidden" id="modal-compatibility">
+                            <div class="compatibility-bar">
+                                <div class="compatibility-fill" id="modal-compat-fill"></div>
+                            </div>
+                            <span id="modal-compat-text"></span>
+                        </div>
+                        <h3>Synopsis</h3>
+                        <p id="modal-synopsis" class="modal-synopsis"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Donn&eacute;es fournies par <a href="https://jikan.moe/" target="_blank" rel="noopener noreferrer">Jikan API</a> (MyAnimeList)</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
