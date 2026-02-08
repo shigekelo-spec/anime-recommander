@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AnimeMatch - Trouve ton prochain anime</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- Critical inline CSS: ensures screens are hidden even if external CSS is cached -->
+    <style>
+        .screen { display: none !important; }
+        .screen.active { display: flex !important; flex-direction: column; align-items: center; }
+    </style>
 </head>
 <body>
     <div id="app">
@@ -124,6 +129,6 @@
         <p>Donn&eacute;es par <a href="https://jikan.moe/" target="_blank" rel="noopener noreferrer">Jikan API</a> (MyAnimeList)</p>
     </footer>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>

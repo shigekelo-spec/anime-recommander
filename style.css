@@ -78,12 +78,16 @@ body {
 
 /* ===== Screens ===== */
 .screen {
-    display: none;
+    display: none !important;
     min-height: 100vh;
     padding: 2rem 1rem;
+}
+.screen.active {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
     animation: fadeSlideIn 0.45s ease forwards;
 }
-.screen.active { display: flex; flex-direction: column; align-items: center; }
 .screen-inner { width: 100%; max-width: 900px; margin: 0 auto; }
 
 @keyframes fadeSlideIn {
