@@ -3,51 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AnimeMatch - Recommandation d'Anime</title>
+    <title>AnimeMatch - Trouve ton prochain anime</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <h1>AnimeMatch</h1>
-            <p class="subtitle">Trouvez votre prochain anime favori</p>
-        </div>
-    </header>
+    <div id="app">
+        <!-- Toast notifications -->
+        <div id="toast-container" class="toast-container"></div>
 
-    <main>
-        <!-- Search Section -->
-        <section class="search-section">
-            <h2>Quels animes avez-vous aim&eacute;s ?</h2>
-            <p class="search-hint">Recherchez et s&eacute;lectionnez vos animes pr&eacute;f&eacute;r&eacute;s pour obtenir des recommandations personnalis&eacute;es.</p>
-            <div class="search-container">
-                <input type="text" id="search-input" placeholder="Rechercher un anime..." autocomplete="off">
-                <div id="search-results" class="search-results hidden"></div>
+        <!-- ===== Screen: Welcome ===== -->
+        <section id="screen-welcome" class="screen active">
+            <div class="welcome-wrapper">
+                <div class="welcome-logo">
+                    <span class="logo-icon">&#9670;</span>
+                    <h1>AnimeMatch</h1>
+                </div>
+                <p class="welcome-tagline">On devine tes go&ucirc;ts. Tu d&eacute;couvres des p&eacute;pites.</p>
+
+                <div id="welcome-new" class="welcome-form">
+                    <input type="text" id="username-input" placeholder="Ton pseudo..." maxlength="20" autocomplete="off">
+                    <button id="start-btn" class="btn btn-primary btn-lg" disabled>Commencer l'aventure</button>
+                </div>
+
+                <div id="welcome-back" class="welcome-form hidden">
+                    <div class="wb-avatar" id="wb-avatar"></div>
+                    <p class="wb-greeting">Bon retour, <strong id="wb-name"></strong> !</p>
+                    <div class="wb-actions">
+                        <button id="new-session-btn" class="btn btn-primary">Nouvelle session</button>
+                        <button id="profile-btn" class="btn btn-ghost">Mon profil</button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Selected Animes -->
-        <section id="selected-section" class="selected-section hidden">
-            <h2>Vos animes s&eacute;lectionn&eacute;s <span id="selected-count" class="badge">0</span></h2>
-            <div id="selected-animes" class="selected-grid"></div>
-            <button id="recommend-btn" class="recommend-btn" disabled>
-                Obtenir des recommandations
-            </button>
+        <!-- ===== Screen: Genre Selection ===== -->
+        <section id="screen-genres" class="screen">
+            <div class="screen-inner">
+                <h2 class="screen-title">Qu'est-ce qui te fait vibrer ?</h2>
+                <p class="screen-subtitle">Choisis 1 &agrave; 3 cat&eacute;gories</p>
+                <div id="genre-grid" class="genre-grid"></div>
+                <button id="genres-go-btn" class="btn btn-primary btn-lg" disabled>C'est parti !</button>
+            </div>
         </section>
 
-        <!-- Loading -->
-        <div id="loading" class="loading hidden">
-            <div class="spinner"></div>
-            <p>Analyse de vos go&ucirc;ts en cours...</p>
-        </div>
-
-        <!-- Recommendations -->
-        <section id="recommendations-section" class="recommendations-section hidden">
-            <h2>Recommandations pour vous</h2>
-            <p class="reco-hint">Bas&eacute;es sur vos <span id="reco-based-on">0</span> animes s&eacute;lectionn&eacute;s</p>
-            <div id="recommendations-grid" class="recommendations-grid"></div>
+        <!-- ===== Screen: Game (Akinator) ===== -->
+        <section id="screen-game" class="screen">
+            <div class="screen-inner">
+                <div class="game-header">
+                    <div class="game-progress">
+                        <div class="progress-dots" id="progress-dots"></div>
+                        <span class="round-label">Round <span id="round-num">1</span></span>
+                    </div>
+                    <button id="see-results-btn" class="btn btn-accent btn-sm" disabled>
+                        Voir mes r&eacute;sultats
+                    </button>
+                </div>
+                <div id="game-content" class="game-content"></div>
+                <div id="game-actions" class="game-actions"></div>
+            </div>
         </section>
 
-        <!-- Anime Detail Modal -->
+        <!-- ===== Screen: Results ===== -->
+        <section id="screen-results" class="screen">
+            <div class="screen-inner">
+                <div id="personality-reveal" class="personality-reveal"></div>
+                <div id="taste-profile" class="taste-profile"></div>
+                <h2 class="screen-title results-title">Tes recommandations</h2>
+                <div id="results-grid" class="results-grid"></div>
+                <div class="results-actions">
+                    <button id="restart-btn" class="btn btn-ghost">Refaire le test</button>
+                    <button id="save-btn" class="btn btn-primary">Sauvegarder</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Screen: Profile ===== -->
+        <section id="screen-profile" class="screen">
+            <div class="screen-inner">
+                <div class="profile-header" id="profile-header"></div>
+                <div class="profile-section" id="profile-personality"></div>
+                <div class="profile-section" id="profile-liked"></div>
+                <div class="profile-section" id="profile-saved"></div>
+                <button id="back-home-btn" class="btn btn-ghost">Retour</button>
+                <button id="clear-data-btn" class="btn btn-danger btn-sm">Supprimer mes donn&eacute;es</button>
+            </div>
+        </section>
+
+        <!-- ===== Anime Detail Modal ===== -->
         <div id="anime-modal" class="modal hidden">
             <div class="modal-overlay"></div>
             <div class="modal-content">
@@ -59,17 +102,15 @@
                     <div class="modal-info">
                         <h2 id="modal-title"></h2>
                         <div class="modal-meta">
-                            <span class="modal-score" id="modal-score"></span>
-                            <span class="modal-type" id="modal-type"></span>
-                            <span class="modal-episodes" id="modal-episodes"></span>
-                            <span class="modal-status" id="modal-status"></span>
+                            <span class="meta-tag score-tag" id="modal-score"></span>
+                            <span class="meta-tag" id="modal-type"></span>
+                            <span class="meta-tag" id="modal-episodes"></span>
+                            <span class="meta-tag" id="modal-status"></span>
                         </div>
                         <div class="modal-genres" id="modal-genres"></div>
-                        <div class="modal-compatibility hidden" id="modal-compatibility">
-                            <div class="compatibility-bar">
-                                <div class="compatibility-fill" id="modal-compat-fill"></div>
-                            </div>
-                            <span id="modal-compat-text"></span>
+                        <div class="modal-compat hidden" id="modal-compat">
+                            <div class="compat-bar"><div class="compat-fill" id="modal-compat-fill"></div></div>
+                            <span id="modal-compat-text" class="compat-text"></span>
                         </div>
                         <h3>Synopsis</h3>
                         <p id="modal-synopsis" class="modal-synopsis"></p>
@@ -77,10 +118,10 @@
                 </div>
             </div>
         </div>
-    </main>
+    </div>
 
     <footer>
-        <p>Donn&eacute;es fournies par <a href="https://jikan.moe/" target="_blank" rel="noopener noreferrer">Jikan API</a> (MyAnimeList)</p>
+        <p>Donn&eacute;es par <a href="https://jikan.moe/" target="_blank" rel="noopener noreferrer">Jikan API</a> (MyAnimeList)</p>
     </footer>
 
     <script src="app.js"></script>
